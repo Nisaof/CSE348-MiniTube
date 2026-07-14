@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Nisa Off - MiniTube login form -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniTube Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="max-width: 420px; margin: 80px auto;">
+            <h1>MiniTube Login</h1>
+            <p id="login-error" class="error" style="display:none;"></p>
+            <p class="meta">Demo login: <strong>ahmet1</strong> / <strong>pass1</strong> (Mehmet → mehmet2, Ayşe → ayse3, …)</p>
+            <script>
+                const err = new URLSearchParams(location.search).get('error');
+                const box = document.getElementById('login-error');
+                if (err === 'invalid') {
+                    box.textContent = 'Invalid username or password.';
+                    box.style.display = 'block';
+                } else if (err === 'missing') {
+                    box.textContent = 'Please enter both username and password.';
+                    box.style.display = 'block';
+                }
+            </script>
+            <form action="login.php" method="post">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" required>
+
+                <label for="password" style="margin-top: 12px;">Password</label>
+                <input id="password" name="password" type="password" required>
+
+                <button class="btn" type="submit" style="margin-top: 16px; width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Nisa Off - redirects to SQL console -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Redirect</title>
+</head>
+<body>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('user_id')) {
+            window.location.href = 'sql.php?' + params.toString();
+        } else {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

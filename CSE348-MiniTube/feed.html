@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Nisa Off - redirects to dynamic feed page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=login.html">
+    <title>Feed Redirect</title>
+</head>
+<body>
+    <p>Please <a href="login.html">login</a> first. After login you will be redirected to <code>feed.php</code>.</p>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('user_id')) {
+            window.location.href = 'feed.php?' + params.toString();
+        }
+    </script>
+</body>
+</html>

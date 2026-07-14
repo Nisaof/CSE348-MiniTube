@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Nisa Off - redirects to dynamic watch page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Watch Redirect</title>
+</head>
+<body>
+    <p>Open a video from the feed or use <code>watch.php?user_id=1&amp;video_id=1</code>.</p>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('user_id') && params.get('video_id')) {
+            window.location.href = 'watch.php?' + params.toString();
+        } else {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

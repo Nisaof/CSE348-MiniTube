@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Nisa Off - redirects to dynamic channel page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Channel Redirect</title>
+</head>
+<body>
+    <p>Open a channel from the feed or use <code>channel.php?user_id=1&amp;channel_id=1</code>.</p>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('user_id') && params.get('channel_id')) {
+            window.location.href = 'channel.php?' + params.toString();
+        } else {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
